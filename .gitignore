@@ -1,0 +1,24 @@
+# Pairing secret and generated TLS material — machine-local, never shared.
+config.json
+certs/
+
+# Clipboard history is literally whatever you copied. Keep it off GitHub.
+data/
+
+# Android
+android/local.properties
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Node
+node_modules/
+
+# Editors and OS
+.DS_Store
+*.log

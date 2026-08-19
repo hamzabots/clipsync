@@ -1,0 +1,13 @@
+{
+  "name": "clipsync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Clipboard sync between a Mac and an Android phone over the local network.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "agent": "node mac/agent.js",
+    "both": "./start.sh"
+  }
+}

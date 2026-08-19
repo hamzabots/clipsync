@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#191426">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="clipsync"
+            android:textColor="#F6F4EE"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:letterSpacing="-0.03" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="22dp"
+            android:text="Not paired"
+            android:textColor="#9089A8"
+            android:textSize="13sp"
+            android:fontFamily="monospace" />
+
+        <!-- Pairing -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PAIR WITH YOUR MAC"
+                android:textColor="#635C78"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.12" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Copy the link your Mac printed, then tap Paste link."
+                android:textColor="#9089A8"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/host"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_field"
+                android:padding="12dp"
+                android:hint="192.168.1.10:4477"
+                android:textColorHint="#635C78"
+                android:textColor="#F6F4EE"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:inputType="textUri"
+                android:importantForAutofill="no"
+                android:autofillHints=""
+                android:contentDescription="Relay address" />
+
+            <EditText
+                android:id="@+id/token"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_field"
+                android:padding="12dp"
+                android:hint="Pairing token"
+                android:textColorHint="#635C78"
+                android:textColor="#F6F4EE"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:inputType="text"
+                android:importantForAutofill="no"
+                android:autofillHints=""
+                android:contentDescription="Pairing token" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/paste"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_button_quiet"
+                    android:text="Paste link"
+                    android:textColor="#F6F4EE"
+                    android:textAllCaps="false" />
+
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/save"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_button"
+                    android:text="Save and link"
+                    android:textColor="#FFFFFF"
+                    android:textAllCaps="false" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Permissions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BACKGROUND CAPTURE"
+                android:textColor="#635C78"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.12" />
+
+            <TextView
+                android:id="@+id/capture_explain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Android only lets the focused app read the clipboard. Grant Display over other apps and ClipSync can take focus for one frame to read it, so copying anywhere reaches your Mac."
+                android:textColor="#9089A8"
+                android:textSize="13sp"
+                android:lineSpacingMultiplier="1.25" />
+
+            <Button
+                android:id="@+id/overlay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_quiet"
+                android:text="Allow display over other apps"
+                android:textColor="#F6F4EE"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/battery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_quiet"
+                android:text="Stop battery optimisation"
+                android:textColor="#F6F4EE"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/accessibility"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_quiet"
+                android:text="Accessibility (only if capture fails)"
+                android:textColor="#F6F4EE"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/test"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_quiet"
+                android:text="Test clipboard capture"
+                android:textColor="#FFA23A"
+                android:textAllCaps="false" />
+
+            <TextView
+                android:id="@+id/test_result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="#FFA23A"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Switches -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp">
+
+            <Switch
+                android:id="@+id/auto_send"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Send what I copy to the Mac"
+                android:textColor="#F6F4EE"
+                android:textSize="14sp" />
+
+            <Switch
+                android:id="@+id/auto_copy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Copy what the Mac sends"
+                android:textColor="#F6F4EE"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/toggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_button"
+            android:text="Start the link"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Add the Send clipboard tile to your quick settings for a one-tap send that always works, and use Share → ClipSync from any app."
+            android:textColor="#635C78"
+            android:textSize="12sp"
+            android:lineSpacingMultiplier="1.3" />
+    </LinearLayout>
+</ScrollView>

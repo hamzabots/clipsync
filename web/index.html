@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClipSync</title>
+<meta name="theme-color" content="#191426">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Chivo+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Shown until a pairing token is present. -->
+<section class="gateway" id="gateway" hidden>
+  <h2>Pair this device</h2>
+  <p>Open the link your Mac printed when the relay started, or paste the pairing token here.</p>
+  <form id="gateway-form">
+    <input id="gateway-token" type="text" inputmode="latin" autocomplete="off"
+           spellcheck="false" placeholder="Pairing token" aria-label="Pairing token">
+    <button class="btn is-primary" type="submit">Pair</button>
+  </form>
+</section>
+
+<main class="shell" id="app" hidden>
+
+  <header class="masthead">
+    <h1 class="wordmark">clip<em>sync</em></h1>
+    <div class="status" id="status" data-state="connecting" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="status-text">Connecting</span>
+    </div>
+  </header>
+
+  <!-- The link is the hero: two endpoints and the wire between them. -->
+  <section class="wire" id="wire" data-linked="false" aria-label="Link status">
+    <div class="endpoint is-local">
+      <p class="endpoint-name" id="local-name">This device</p>
+      <p class="endpoint-role">Here</p>
+    </div>
+    <div class="wire-line">
+      <span class="spark" id="spark" aria-hidden="true"></span>
+    </div>
+    <div class="endpoint is-remote is-idle" id="remote">
+      <p class="endpoint-name" id="remote-name">No device</p>
+      <p class="endpoint-role" id="remote-role">Waiting</p>
+    </div>
+  </section>
+
+  <form class="composer" id="composer">
+    <label class="composer-field-label" for="composer-field" hidden>Text to send</label>
+    <textarea class="composer-field" id="composer-field"
+              placeholder="Type or paste anything, then send it to your other device."
+              spellcheck="false"></textarea>
+    <div class="composer-bar">
+      <button class="btn is-primary" type="submit" id="send-btn" disabled>Send</button>
+      <button class="btn" type="button" id="grab-btn">Send my clipboard</button>
+      <span class="composer-spacer"></span>
+      <label class="toggle" for="autosend">
+        <input type="checkbox" id="autosend">
+        <span class="toggle-track" aria-hidden="true"></span>
+        <span>Auto&#8209;send</span>
+      </label>
+      <label class="toggle" for="autocopy">
+        <input type="checkbox" id="autocopy" checked>
+        <span class="toggle-track" aria-hidden="true"></span>
+        <span>Auto&#8209;copy</span>
+      </label>
+    </div>
+  </form>
+
+  <div class="feed-head">
+    <h2 class="feed-title">Recent clips</h2>
+    <button class="link-btn" type="button" id="clear-btn">Clear history</button>
+  </div>
+
+  <div class="empty" id="empty">
+    <h2>Nothing on the wire yet</h2>
+    <p>Copy something on your Mac and it lands here. Anything you send from this
+       page goes straight to the Mac clipboard.</p>
+  </div>
+
+  <ul class="feed" id="feed"></ul>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

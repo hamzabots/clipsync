@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ClipSync</string>
+    <string name="accessibility_description">Lets ClipSync notice when you copy something, so it can send it to your Mac. It does not read screen content.</string>
+</resources>

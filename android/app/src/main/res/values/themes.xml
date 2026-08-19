@@ -1,0 +1,17 @@
+<resources>
+    <style name="ClipSyncTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorBackground">#191426</item>
+        <item name="android:windowBackground">#191426</item>
+        <item name="android:textColorPrimary">#F6F4EE</item>
+        <item name="android:textColorSecondary">#9089A8</item>
+        <item name="android:colorAccent">#7C5CFF</item>
+        <item name="android:statusBarColor">#191426</item>
+        <item name="android:navigationBarColor">#191426</item>
+    </style>
+    <style name="ClipSyncTheme.Invisible" parent="ClipSyncTheme">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>
