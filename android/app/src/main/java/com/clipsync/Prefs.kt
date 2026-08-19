@@ -49,7 +49,7 @@ class Prefs(context: Context) {
 
     /**
      * Accepts the URL the relay prints, e.g.
-     * `http://192.168.68.102:4477/#t=abc123`, and pulls out both halves.
+     * `http://192.168.1.10:4477/#t=abc123`, and pulls out both halves.
      */
     fun applySetupLink(raw: String): Boolean {
         val text = raw.trim()
